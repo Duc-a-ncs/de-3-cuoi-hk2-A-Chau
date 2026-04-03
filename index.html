@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề 3 - Kiểm tra Toán học</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; color: #111; }
+        .math-text { font-family: 'Times New Roman', Times, serif; font-size: 1.1rem; }
+        .solution { display: none; margin-top: 10px; padding: 15px; background-color: #f0fdf4; border-left: 4px solid #22c55e; border-radius: 4px; font-size: 1rem;}
+        .section-title { color: #b91c1c; font-weight: bold; font-size: 1.25rem; margin-top: 2rem; margin-bottom: 1rem; text-transform: uppercase; }
+        .question-box { margin-bottom: 1.5rem; }
+        .option-label { display: flex; align-items: baseline; gap: 0.5rem; cursor: pointer; padding: 0.5rem; border-radius: 0.25rem; transition: background-color 0.2s;}
+        .option-label:hover { background-color: #f3f4f6; }
+        input[type="radio"] { transform: translateY(2px); cursor: pointer; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+        th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+        th { background-color: #d1fae5; text-align: center;}
+        .input-short { border: 1px solid #000; padding: 4px 8px; width: 100px; text-align: center; font-size: 1.1rem; font-family: 'Times New Roman', Times, serif;}
+        .input-essay { border: 1px solid #000; padding: 8px; width: 100%; min-height: 100px; font-family: 'Times New Roman', Times, serif; font-size: 1.1rem;}
+        .correct-bg { background-color: #dcfce7 !important; font-weight: bold;}
+        .wrong-bg { background-color: #fee2e2 !important; }
+        .img-placeholder { display: flex; justify-content: center; margin: 15px 0; }
+        .img-placeholder img { max-width: 100%; max-height: 250px; border: 1px solid #ccc; padding: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50 py-8 px-4 sm:px-8 lg:px-16 math-text">
+
+<div class="max-w-4xl mx-auto bg-white p-6 sm:p-10 shadow-lg border border-gray-200">
+    
+    <div class="text-center mb-8">
+        <div class="inline-block border-2 border-black rounded-lg px-8 py-2 text-3xl font-bold text-blue-800">
+            ĐỀ 3
+        </div>
+    </div>
+
+    <form id="quizForm">
+        <!-- PHẦN I -->
+        <h2 class="section-title">PHẦN I. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN</h2>
+        <div class="bg-green-100 border-t border-b border-black text-center font-bold py-1 mb-4">CÂU HỎI TRẮC NGHIỆM</div>
+
+        <div class="question-box" id="box-p1q1">
+            <p><b>Câu 1. [TH]</b> Cho $\int 5^x dx = F(x) + C$. Khẳng định nào dưới đây đúng?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                <label class="option-label"><input type="radio" name="p1q1" value="A"> A. $F'(x) = 5^x \ln 5$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="B"> B. $F'(x) = 5^x + C$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="C"> C. $F'(x) = -5^x$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="D"> D. $F'(x) = 5^x$.</label>
+            </div>
+            <div class="solution" id="sol-p1q1"><b>Lời giải:</b> Đáp án D. Theo định nghĩa nguyên hàm, nếu $F(x)$ là một nguyên hàm của $f(x)$ thì $F'(x) = f(x)$. Do đó $F'(x) = 5^x$.</div>
+        </div>
+
+        <div class="question-box" id="box-p1q2">
+            <p><b>Câu 2. [TH]</b> Cho hàm số $y = f(x)$ liên tục trên đoạn $[a;b]$. Gọi $F(x)$ là một nguyên hàm của hàm số $f(x)$ trên đoạn $[a;b]$. Mệnh đề nào sau đây là <b>sai</b>?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                <label class="option-label"><input type="radio" name="p1q2" value="A"> A. $\int_a^b f(x)dx = F(b) - F(a)$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="B"> B. $\int_a^b f(x)dx = 1$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="C"> C. $\int_a^a f(x)dx = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="D"> D. $\int_a^b f(x)dx = -\int_b^a f(x)dx$.</label>
+            </div>
+            <div class="solution" id="sol-p1q2"><b>Lời giải:</b> Đáp án B. Tính chất B không phải là tính chất cơ bản của tích phân xác định (nó có thể bằng bất kỳ giá trị nào tuỳ thuộc vào hàm $f(x)$ và cận). Các tính chất A, C, D đều đúng.</div>
+        </div>
+
+        <div class="question-box" id="box-p1q3">
+            <p><b>Câu 3. [TH]</b> Cho hàm số $y = f(x)$ liên tục trên đoạn $[a;b]$ có đồ thị như hình bên và $c \in [a;b]$. Gọi $S$ là diện tích của hình phẳng $(H)$ giới hạn bởi đồ thị hàm số $y = f(x)$ và các đường thẳng $y = 0, x = a, x = b$. Mệnh đề nào sau đây <b>sai</b>?</p>
+            
+            <!-- VỊ TRÍ CHÈN ẢNH 3I.png -->
+            <div class="img-placeholder">
+                <img src="3I.png" alt="Đồ thị hàm số câu 3" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'150\'><rect width=\'300\' height=\'150\' fill=\'#f3f4f6\'/><text x=\'150\' y=\'75\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'sans-serif\' font-size=\'14\' fill=\'#6b7280\'>[Chưa tải được ảnh 3I.png]</text></svg>'">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                <label class="option-label"><input type="radio" name="p1q3" value="A"> A. $S = \int_a^c f(x)dx + \int_c^b f(x)dx$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="B"> B. $S = \int_a^c f(x)dx - \int_c^b f(x)dx$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="C"> C. $S = \int_a^b |f(x)|dx$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="D"> D. $S = \int_a^c f(x)dx + \int_b^c f(x)dx$.</label>
+            </div>
+            <div class="solution" id="sol-p1q3"><b>Lời giải:</b> Đáp án A. Dựa vào đồ thị, phần từ $c$ đến $b$ nằm dưới trục hoành nên tích phân sẽ mang dấu âm. Diện tích thực tế là $S = \int_a^c f(x)dx - \int_c^b f(x)dx$ (Đáp án B đúng). Đáp án A sai vì cộng trực tiếp sẽ bị triệt tiêu diện tích.</div>
+        </div>
+
+        <div class="question-box" id="box-p1q4">
+            <p><b>Câu 4. [TH]</b> Trong không gian $Oxyz$, cho mặt phẳng $(\alpha): x + 2y - z + 1 = 0$. Vectơ pháp tuyến của mặt phẳng $(\alpha)$ là:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                <label class="option-label"><input type="radio" name="p1q4" value="A"> A. $\vec{n}_2 = (2; -1; 1)$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="B"> B. $\vec{n}_1 = (1; 2; -1)$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="C"> C. $\vec{n}_3 = (2; -1; -1)$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="D"> D. $\vec{n}_4 = (1; 2; 1)$.</label>
+            </div>
+            <div class="solution" id="sol-p1q4"><b>Lời giải:</b> Đáp án B. Hệ số của $x, y, z$ trong phương trình tổng quát chính là tọa độ vectơ pháp tuyến. VTPT là $\vec{n} = (1; 2; -1)$.</div>
+        </div>
+
+        <div class="question-box" id="box-p1q5">
+            <p><b>Câu 5. [TH]</b> Cho đường thẳng $\Delta: \frac{x-1}{2} = \frac{y}{3} = \frac{z+1}{-1}$. Vectơ nào sau đây là vectơ chỉ phương của $\Delta$?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                <label class="option-label"><input type="radio" name="p1q5" value="A"> A. $\vec{u}_1 = (2; 3; -1)$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="B"> B. $\vec{u}_2 = (1; 0; -1)$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="C"> C. $\vec{u}_3 = (2; 3; 1)$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="D"> D. $\vec{u}_4 = (1; 0; -1)$.</label>
+            </div>
+            <div class="solution" id="sol-p1q5"><b>Lời giải:</b> Đáp án A. Các mẫu số trong phương trình chính tắc của đường thẳng chính là tọa độ vectơ chỉ phương. VTCP là $\vec{u} = (2; 3; -1)$.</div>
+        </div>
+
+        <div class="question-box" id="box-p1q6">
+            <p><b>Câu 6. [TH]</b> Trong không gian $Oxyz$, cho mặt cầu $(S): (x-2)^2 + (y+1)^2 + z^2 = 81$. Tọa độ tâm $I$ và bán kính $R$ của mặt cầu $(S)$ là</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                <label class="option-label"><input type="radio" name="p1q6" value="A"> A. $I(2; -1; 0), R = 81$.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="B"> B. $I(-2; 1; 0), R = 81$.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="C"> C. $I(2; -1; 0), R = 9$.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="D"> D. $I(-2; 1; 0), R = 9$.</label>
+            </div>
+            <div class="solution" id="sol-p1q6"><b>Lời giải:</b> Đáp án C. Phương trình $(x-a)^2 + (y-b)^2 + (z-c)^2 = R^2 \implies a=2, b=-1, c=0$ và $R^2 = 81 \implies R = 9$. Vậy $I(2; -1; 0), R=9$.</div>
+        </div>
+
+        <div class="question-box" id="box-p1q7">
+            <p><b>Câu 7. [TH]</b> Trong không gian $Oxyz$, cho điểm $I(2; 0; -3)$. Phương trình mặt cầu tâm $I$ và có đường kính bằng 20 là</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                <label class="option-label"><input type="radio" name="p1q7" value="A"> A. $(x-2)^2 + y^2 + (z+3)^2 = 100$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="B"> B. $(x+2)^2 + y^2 + (z-3)^2 = 100$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="C"> C. $(x-2)^2 + y^2 + (z+3)^2 = 400$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="D"> D. $(x+2)^2 + y^2 + (z-3)^2 = 400$.</label>
+            </div>
+            <div class="solution" id="sol-p1q7"><b>Lời giải:</b> Đáp án A. Bán kính $R = d/2 = 20/2 = 10 \implies R^2 = 100$. Tâm $I(2; 0; -3)$. Phương trình: $(x-2)^2 + y^2 + (z+3)^2 = 100$.</div>
+        </div>
+
+        <div class="question-box" id="box-p1q8">
+            <p><b>Câu 8. [TH]</b> Một lô sản phẩm có 30 sản phẩm, trong đó có 4 chất lượng thấp. Lấy liên tiếp hai sản phẩm trong lô sản phẩm trên, trong đó sản phẩm lấy ra ở lần thứ nhất không được bỏ lại vào lô sản phẩm. Tính xác suất để cả hai sản phẩm được lấy ra đều có chất lượng thấp.</p>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-2 mt-2">
+                <label class="option-label"><input type="radio" name="p1q8" value="A"> A. $\frac{3}{29}$</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="B"> B. $\frac{1}{10}$</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="C"> C. $\frac{4}{30}$</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="D"> D. $\frac{2}{15}$</label>
+            </div>
+            <div class="solution" id="sol-p1q8"><b>Lời giải:</b> Xác suất rút liên tiếp 2 SP chất lượng thấp không hoàn lại thực tế là $\frac{4}{30} \times \frac{3}{29} = \frac{2}{145}$. Tuy nhiên do các đáp án trong đề không có $2/145$, đề bài có thể có sự nhầm lẫn với xác suất "sản phẩm thứ 2 chất lượng thấp biết sản phẩm thứ nhất chất lượng thấp" là $3/29$ (Đáp án A). Hệ thống tạm ghi nhận A để tính điểm.</div>
+        </div>
+
+        <div class="question-box" id="box-p1q9">
+            <p><b>Câu 9. [TH]</b> Diện tích hình phẳng được giới hạn bởi đồ thị hàm số $y = \sqrt[3]{x}$, trục hoành và hai đường thẳng $x = 1, x = 8$ là</p>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-2 mt-2">
+                <label class="option-label"><input type="radio" name="p1q9" value="A"> A. $\frac{45}{2}$</label>
+                <label class="option-label"><input type="radio" name="p1q9" value="B"> B. $\frac{45}{4}$</label>
+                <label class="option-label"><input type="radio" name="p1q9" value="C"> C. $\frac{45}{7}$</label>
+                <label class="option-label"><input type="radio" name="p1q9" value="D"> D. $\frac{45}{8}$</label>
+            </div>
+            <div class="solution" id="sol-p1q9"><b>Lời giải:</b> Đáp án B. $S = \int_1^8 |\sqrt[3]{x}|dx = \int_1^8 x^{1/3} dx = \left[ \frac{3}{4} x^{4/3} \right]_1^8 = \frac{3}{4} (8^{4/3} - 1^{4/3}) = \frac{3}{4}(16 - 1) = \frac{45}{4}$.</div>
+        </div>
+
+        <div class="question-box" id="box-p1q10">
+            <p><b>Câu 10. [TH]</b> Trong không gian $Oxyz$, phương trình chính tắc của đường thẳng $AB$ với $A(1; 1; 2)$ và $B(-4; 3; -2)$ là:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                <label class="option-label"><input type="radio" name="p1q10" value="A"> A. $\frac{x+4}{1} = \frac{y-3}{-2} = \frac{z+2}{-2}$</label>
+                <label class="option-label"><input type="radio" name="p1q10" value="B"> B. $\frac{x-1}{1} = \frac{y-1}{-2} = \frac{z-2}{-2}$</label>
+                <label class="option-label"><input type="radio" name="p1q10" value="C"> C. $\frac{x+1}{-5} = \frac{y+1}{2} = \frac{z+2}{-4}$</label>
+                <label class="option-label"><input type="radio" name="p1q10" value="D"> D. $\frac{x+4}{-5} = \frac{y-3}{2} = \frac{z+2}{-4}$</label>
+            </div>
+            <div class="solution" id="sol-p1q10"><b>Lời giải:</b> Đáp án D. VTCP $\vec{u} = \vec{AB} = (-5; 2; -4)$. Đường thẳng đi qua $B(-4; 3; -2)$ có phương trình $\frac{x+4}{-5} = \frac{y-3}{2} = \frac{z+2}{-4}$.</div>
+        </div>
+
+        <div class="question-box" id="box-p1q11">
+            <p><b>Câu 11. [TH]</b> Trong không gian $Oxyz$, cho đường thẳng $\Delta: \frac{x-1}{2} = \frac{y+1}{-1} = \frac{z}{2}$ và mặt phẳng $(\alpha): x + y - z - 2 = 0$. Cosin của góc tạo bởi đường thẳng $\Delta$ và mặt phẳng $(\alpha)$ bằng</p>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-2 mt-2">
+                <label class="option-label"><input type="radio" name="p1q11" value="A"> A. $-\frac{\sqrt{78}}{9}$</label>
+                <label class="option-label"><input type="radio" name="p1q11" value="B"> B. $-\frac{\sqrt{3}}{9}$</label>
+                <label class="option-label"><input type="radio" name="p1q11" value="C"> C. $\frac{\sqrt{3}}{9}$</label>
+                <label class="option-label"><input type="radio" name="p1q11" value="D"> D. $\frac{\sqrt{78}}{9}$</label>
+            </div>
+            <div class="solution" id="sol-p1q11"><b>Lời giải:</b> Đáp án D. $\vec{u}_\Delta = (2; -1; 2)$, $\vec{n}_\alpha = (1; 1; -1)$. $\sin(\Delta, \alpha) = \frac{|\vec{u} \cdot \vec{n}|}{|\vec{u}| |\vec{n}|} = \frac{|2 - 1 - 2|}{3 \cdot \sqrt{3}} = \frac{1}{3\sqrt{3}}$. Do góc giữa đường thẳng và mp nằm trong $[0, 90^\circ]$ nên $\cos > 0$. $\cos(\Delta, \alpha) = \sqrt{1 - \sin^2} = \sqrt{1 - \frac{1}{27}} = \frac{\sqrt{26}}{3\sqrt{3}} = \frac{\sqrt{78}}{9}$.</div>
+        </div>
+
+        <div class="question-box" id="box-p1q12">
+            <p><b>Câu 12. [TH]</b> Trong các phương trình sau, phương trình nào <b>không</b> phải là phương trình của mặt cầu?</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">
+                <label class="option-label"><input type="radio" name="p1q12" value="A"> A. $x^2 + (y+2)^2 + z^2 = 9$.</label>
+                <label class="option-label"><input type="radio" name="p1q12" value="B"> B. $x^2 + y^2 + z^2 + 2x + 2y - 4z - 41 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q12" value="C"> C. $x^2 + y^2 + z^2 + 2x + 4y - 4z - 21 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q12" value="D"> D. $x^2 + y^2 - z^2 + 4x + 4y - 10 = 0$.</label>
+            </div>
+            <div class="solution" id="sol-p1q12"><b>Lời giải:</b> Đáp án D. Phương trình mặt cầu phải có các hệ số của $x^2, y^2, z^2$ bằng nhau và cùng dấu. Đáp án D chứa $-z^2$ nên không phải là mặt cầu.</div>
+        </div>
+
+
+        <!-- PHẦN II -->
+        <h2 class="section-title">PHẦN II. TRẮC NGHIỆM ĐÚNG SAI</h2>
+        <div class="bg-green-100 border-t border-b border-black text-center font-bold py-1 mb-4">CÂU HỎI TRẮC NGHIỆM ĐÚNG /SAI</div>
+
+        <div class="question-box">
+            <p><b>Câu 1 :</b> Cho hình phẳng giới hạn bởi đồ thị hàm số $y = e^x$, trục hoành, hai đường thẳng $x = -1, x = 1$ và được tô màu như hình bên dưới.</p>
+            
+            <!-- VỊ TRÍ CHÈN ẢNH 1II.png -->
+            <div class="img-placeholder">
+                <img src="1II.png" alt="Đồ thị hàm số câu 1 phần II" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'150\'><rect width=\'300\' height=\'150\' fill=\'#f3f4f6\'/><text x=\'150\' y=\'75\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'sans-serif\' font-size=\'14\' fill=\'#6b7280\'>[Chưa tải được ảnh 1II.png]</text></svg>'">
+            </div>
+
+            <table>
+                <tr>
+                    <th style="width: 50px;"></th>
+                    <th>Mệnh đề</th>
+                    <th style="width: 60px;">Đúng</th>
+                    <th style="width: 60px;">Sai</th>
+                </tr>
+                <tr id="tr-p2q1a">
+                    <td class="text-center font-bold text-red-600">(a)</td>
+                    <td><b>[NB]</b> $\int e^x dx = e^x + C$.</td>
+                    <td class="text-center"><input type="radio" name="p2q1a" value="D"></td>
+                    <td class="text-center"><input type="radio" name="p2q1a" value="S"></td>
+                </tr>
+                <tr id="tr-p2q1b">
+                    <td class="text-center font-bold text-red-600">(b)</td>
+                    <td><b>[TH]</b> $\int_0^1 e^x dx = e$.</td>
+                    <td class="text-center"><input type="radio" name="p2q1b" value="D"></td>
+                    <td class="text-center"><input type="radio" name="p2q1b" value="S"></td>
+                </tr>
+                <tr id="tr-p2q1c">
+                    <td class="text-center font-bold text-red-600">(c)</td>
+                    <td><b>[NB]</b> Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y = e^x$, trục hoành, hai đường thẳng $x = -1, x = 1$ được tính bởi công thức $S = \int_{-1}^1 (e^x)^2 dx$.</td>
+                    <td class="text-center"><input type="radio" name="p2q1c" value="D"></td>
+                    <td class="text-center"><input type="radio" name="p2q1c" value="S"></td>
+                </tr>
+                <tr id="tr-p2q1d">
+                    <td class="text-center font-bold text-red-600">(d)</td>
+                    <td><b>[NB]</b> Thể tích khối tròn xoay khi quay hình phẳng đã cho quanh trục $Ox$ là $V = \int_{-1}^1 (e^x)^2 dx$.</td>
+                    <td class="text-center"><input type="radio" name="p2q1d" value="D"></td>
+                    <td class="text-center"><input type="radio" name="p2q1d" value="S"></td>
+                </tr>
+            </table>
+            <div class="solution" id="sol-p2q1">
+                <b>Lời giải Câu 1:</b><br>
+                (a) Đúng. Công thức cơ bản.<br>
+                (b) Sai. Vì $\int_0^1 e^x dx = e^1 - e^0 = e - 1$.<br>
+                (c) Sai. Công thức diện tích là $S = \int_{-1}^1 |e^x| dx = \int_{-1}^1 e^x dx$.<br>
+                (d) Sai. Công thức thể tích quay quanh Ox phải có $\pi$: $V = \pi \int_{-1}^1 (e^x)^2 dx$.
+            </div>
+        </div>
+
+        <div class="question-box">
+            <p><b>Câu 2:</b> Trong không gian $Oxyz$, cho đường thẳng $\Delta: \begin{cases} x = 1 \\ y = 2 - 3t \\ z = 3 + 4t \end{cases}$ và mặt phẳng $(P): x + 3y - 2z + 1 = 0$.</p>
+            <table>
+                <tr>
+                    <th style="width: 50px;"></th>
+                    <th>Mệnh đề</th>
+                    <th style="width: 60px;">Đúng</th>
+                    <th style="width: 60px;">Sai</th>
+                </tr>
+                <tr id="tr-p2q2a">
+                    <td class="text-center font-bold text-red-600">(a)</td>
+                    <td><b>[NB]</b> Một vectơ pháp tuyến của mặt phẳng $(P)$ là $\vec{n} = (1; 3; -2)$.</td>
+                    <td class="text-center"><input type="radio" name="p2q2a" value="D"></td>
+                    <td class="text-center"><input type="radio" name="p2q2a" value="S"></td>
+                </tr>
+                <tr id="tr-p2q2b">
+                    <td class="text-center font-bold text-red-600">(b)</td>
+                    <td><b>[NB]</b> Đường thẳng $\Delta_1$ song song với $\Delta$ có một vectơ chỉ phương là $\vec{a} = (1; -3; 4)$.</td>
+                    <td class="text-center"><input type="radio" name="p2q2b" value="D"></td>
+                    <td class="text-center"><input type="radio" name="p2q2b" value="S"></td>
+                </tr>
+                <tr id="tr-p2q2c">
+                    <td class="text-center font-bold text-red-600">(c)</td>
+                    <td><b>[NB]</b> Phương trình chính tắc của đường thẳng qua $A(2; 1; 4)$ và vuông góc với mặt phẳng $(P)$ là $\frac{x-2}{1} = \frac{y-1}{3} = \frac{z-4}{-2}$.</td>
+                    <td class="text-center"><input type="radio" name="p2q2c" value="D"></td>
+                    <td class="text-center"><input type="radio" name="p2q2c" value="S"></td>
+                </tr>
+                <tr id="tr-p2q2d">
+                    <td class="text-center font-bold text-red-600">(d)</td>
+                    <td><b>[TH]</b> Phương trình mặt cầu $(S)$ qua $A(1; 1; 0), B(2; 0; 3)$ và có tâm nằm trên đường thẳng $\Delta$ là $(S): (x-1)^2 + (y-2)^2 + z^2 = 9$.</td>
+                    <td class="text-center"><input type="radio" name="p2q2d" value="D"></td>
+                    <td class="text-center"><input type="radio" name="p2q2d" value="S"></td>
+                </tr>
+            </table>
+            <div class="solution" id="sol-p2q2">
+                <b>Lời giải Câu 2:</b><br>
+                (a) Đúng. Lấy trực tiếp hệ số của $(P)$.<br>
+                (b) Sai. VTCP của $\Delta$ là $\vec{u} = (0; -3; 4)$.<br>
+                (c) Đúng. Đường thẳng vuông góc $(P)$ sẽ nhận VTPT của $(P)$ làm VTCP $\vec{u} = (1; 3; -2)$.<br>
+                (d) Sai. Mặt cầu có phương trình đã cho có tâm $I(1; 2; 0)$. Thay $I$ vào pt $\Delta$ ta có: $1=1, 2=2-3t \implies t=0$, nhưng $0=3+4t \implies t=-3/4$ (vô lý). Vậy tâm $I$ không nằm trên $\Delta$.
+            </div>
+        </div>
+
+        <!-- PHẦN III -->
+        <h2 class="section-title">PHẦN III. TRẢ LỜI NGẮN</h2>
+        <div class="bg-green-100 border-t border-b border-black text-center font-bold py-1 mb-4">TRẢ LỜI NGẮN</div>
+
+        <div class="question-box mb-6" id="box-p3q1">
+            <p><b>Câu 1: [TH]</b> Biết $I = \int_0^{\frac{\pi}{3}} (3 - \sin x)dx = a\pi - \frac{b}{c}$ (với $a, b, c \in \mathbb{N}^*$ và $\frac{b}{c}$ là phân số tối giản). Tính $a+b+c$.</p>
+            <div class="mt-2 flex items-center gap-3">
+                <span class="font-bold border border-black px-2 py-1 bg-gray-100">Điền đáp số:</span>
+                <input type="text" id="p3q1" class="input-short" autocomplete="off">
+            </div>
+            <div class="solution" id="sol-p3q1"><b>Lời giải:</b> 4<br>$I = \left[ 3x + \cos x \right]_0^{\frac{\pi}{3}} = (3\frac{\pi}{3} + \cos\frac{\pi}{3}) - (0 + 1) = \pi + \frac{1}{2} - 1 = \pi - \frac{1}{2}$.<br>Suy ra $a=1, b=1, c=2$. Vậy $a+b+c = 4$.</div>
+        </div>
+
+        <div class="question-box mb-6" id="box-p3q2">
+            <p><b>Câu 2: [TH]</b> Trong không gian $Oxyz$, cho hai mặt phẳng $(P): 2x - y - z - 3 = 0$ và $(Q): x - z - 2 = 0$. Tính góc giữa hai mặt phẳng $(P)$ và $(Q)$ (nhập số đo độ).</p>
+            <div class="mt-2 flex items-center gap-3">
+                <span class="font-bold border border-black px-2 py-1 bg-gray-100">Điền đáp số:</span>
+                <input type="text" id="p3q2" class="input-short" autocomplete="off">
+            </div>
+            <div class="solution" id="sol-p3q2"><b>Lời giải:</b> 30<br>$\vec{n}_P = (2; -1; -1)$, $\vec{n}_Q = (1; 0; -1)$.<br> $\cos \alpha = \frac{|2\cdot1 + (-1)\cdot0 + (-1)\cdot(-1)|}{\sqrt{2^2+(-1)^2+(-1)^2} \sqrt{1^2+0^2+(-1)^2}} = \frac{3}{\sqrt{6}\cdot\sqrt{2}} = \frac{\sqrt{3}}{2}$. Góc là $30^\circ$.</div>
+        </div>
+
+        <div class="question-box mb-6" id="box-p3q3">
+            <p><b>Câu 3: [TH]</b> Trong không gian $Oxyz$, cho mặt cầu $(S): (x-2)^2 + (y+3)^2 + (z-1)^2 = 16$, biết điểm $A(2; -3+\sqrt{7}; a)$ với $a > 0$ nằm trên mặt cầu $(S)$. Tính giá trị biểu thức $T = a^2 - 2a + 4$.</p>
+            <div class="mt-2 flex items-center gap-3">
+                <span class="font-bold border border-black px-2 py-1 bg-gray-100">Điền đáp số:</span>
+                <input type="text" id="p3q3" class="input-short" autocomplete="off">
+            </div>
+            <div class="solution" id="sol-p3q3"><b>Lời giải:</b> 12<br>Thay toạ độ $A$ vào pt mặt cầu $(S)$: $(2-2)^2 + (-3+\sqrt{7}+3)^2 + (a-1)^2 = 16 \implies 7 + (a-1)^2 = 16 \implies (a-1)^2 = 9$.<br>Suy ra $a-1=3$ hoặc $a-1=-3$. Vì $a>0$ nên $a=4$.<br> $T = 4^2 - 2(4) + 4 = 12$.</div>
+        </div>
+
+        <div class="question-box mb-6" id="box-p3q4">
+            <p><b>Câu 4: [TH]</b> Trong một kỳ thi, có 60% học sinh đã làm đúng bài toán đầu tiên và 40% học sinh đã làm đúng bài toán thứ hai. Biết rằng có 20% học sinh làm đúng cả hai bài toán. Xác suất để một học sinh làm đúng bài toán thứ hai biết rằng học sinh đó đã làm đúng bài toán đầu tiên là bao nhiêu? (Làm tròn kết quả đến chữ số thập phân thứ 2).</p>
+            <div class="mt-2 flex items-center gap-3">
+                <span class="font-bold border border-black px-2 py-1 bg-gray-100">Điền đáp số:</span>
+                <input type="text" id="p3q4" class="input-short" autocomplete="off">
+            </div>
+            <div class="solution" id="sol-p3q4"><b>Lời giải:</b> 0.33<br>Gọi A là biến cố hs làm đúng câu 1, B là đúng câu 2. $P(A) = 0.6, P(A \cap B) = 0.2$.<br> Xác suất cần tìm là xác suất có điều kiện: $P(B|A) = \frac{P(A \cap B)}{P(A)} = \frac{0.2}{0.6} = \frac{1}{3} \approx 0.33$.</div>
+        </div>
+
+        <!-- PHẦN IV -->
+        <h2 class="section-title">PHẦN IV. TỰ LUẬN</h2>
+        <div class="bg-green-100 border-t border-b border-black text-center font-bold py-1 mb-4">TỰ LUẬN</div>
+        <p class="text-sm italic mb-4 text-gray-600">Lưu ý: Đối với phần Tự luận, hệ thống sẽ tự động cộng 1 điểm nếu bạn có điền nội dung bài làm. Sau khi kết thúc, bạn tự đối chiếu đáp án để tự đánh giá mức độ chính xác của mình.</p>
+
+        <div class="question-box mb-6">
+            <p><b>Câu 1: [VD]</b> Tính thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi đồ thị hàm số $y = \sqrt{x^2+2x+3}$, trục $Ox$ và hai đường thẳng $x=-1, x=1$ xung quanh trục hoành.</p>
+            <textarea id="p4q1" class="input-essay mt-2" placeholder="Nhập bài làm của bạn vào đây..."></textarea>
+            <div class="solution" id="sol-p4q1"><b>Lời giải chi tiết:</b><br>
+                Thể tích khối tròn xoay là:
+                $V = \pi \int_{-1}^1 (\sqrt{x^2+2x+3})^2 dx = \pi \int_{-1}^1 (x^2+2x+3) dx$<br>
+                $V = \pi \left[ \frac{x^3}{3} + x^2 + 3x \right]_{-1}^1 = \pi \left[ \left(\frac{1}{3} + 1 + 3\right) - \left(-\frac{1}{3} + 1 - 3\right) \right]$<br>
+                $V = \pi \left[ \frac{13}{3} - \left(-\frac{7}{3}\right) \right] = \frac{20\pi}{3}$.
+            </div>
+        </div>
+
+        <div class="question-box mb-6">
+            <p><b>Câu 2: [VD]</b> Trong không gian $Oxyz$, cho điểm $A(3; -3; 2)$. Viết phương trình mặt phẳng $(P)$ đi qua điểm $A$ và chứa trục $Ox$.</p>
+            <textarea id="p4q2" class="input-essay mt-2" placeholder="Nhập bài làm của bạn vào đây..."></textarea>
+            <div class="solution" id="sol-p4q2"><b>Lời giải chi tiết:</b><br>
+                Mặt phẳng $(P)$ chứa trục $Ox$ nên $(P)$ đi qua gốc tọa độ $O(0;0;0)$ và nhận vectơ chỉ phương của trục $Ox$ là $\vec{i} = (1; 0; 0)$ làm vectơ chỉ phương.<br>
+                Vectơ $\vec{OA} = (3; -3; 2)$ cũng là một vectơ chỉ phương của $(P)$.<br>
+                Vectơ pháp tuyến của $(P)$ là: $\vec{n} = [\vec{i}, \vec{OA}] = \left( \begin{vmatrix} 0 & 0 \\ -3 & 2 \end{vmatrix}; \begin{vmatrix} 0 & 1 \\ 2 & 3 \end{vmatrix}; \begin{vmatrix} 1 & 0 \\ 3 & -3 \end{vmatrix} \right) = (0; -2; -3)$.<br>
+                Chọn $\vec{n} = (0; 2; 3)$. Phương trình mặt phẳng $(P)$ qua $O(0;0;0)$ là: $0(x) + 2(y) + 3(z) = 0 \iff 2y + 3z = 0$.
+            </div>
+        </div>
+
+        <div class="question-box mb-6">
+            <p><b>Câu 3: [VD]</b> Giả sử trong một nhóm người có 90% người là không nhiễm bệnh. Để phát hiện ra người nhiễm bệnh, người ta tiến hành xét nghiệm tất cả mọi người của nhóm đó. Biết rằng đối với người nhiễm bệnh thì xác suất xét nghiệm có kết quả dương tính là 85%, nhưng đối với người không nhiễm bệnh thì xác suất xét nghiệm có phản ứng dương tính là 10%. Tính xác suất để người được chọn ra không nhiễm bệnh và không có phản ứng dương tính.</p>
+            <textarea id="p4q3" class="input-essay mt-2" placeholder="Nhập bài làm của bạn vào đây..."></textarea>
+            <div class="solution" id="sol-p4q3"><b>Lời giải chi tiết:</b><br>
+                Gọi $K$ là biến cố "Người được chọn không nhiễm bệnh", $N$ là "Người được chọn nhiễm bệnh". Ta có $P(K) = 0.9, P(N) = 0.1$.<br>
+                Gọi $D$ là biến cố "Xét nghiệm dương tính", $\overline{D}$ là biến cố "Xét nghiệm âm tính (không dương tính)".<br>
+                Theo đề: $P(D|N) = 0.85 \implies P(\overline{D}|N) = 0.15$.<br>
+                $P(D|K) = 0.10 \implies P(\overline{D}|K) = 1 - 0.10 = 0.90$.<br>
+                Xác suất để người chọn ra không nhiễm bệnh VÀ không có phản ứng dương tính chính là $P(K \cap \overline{D})$.<br>
+                $P(K \cap \overline{D}) = P(K) \times P(\overline{D}|K) = 0.9 \times 0.9 = 0.81$. (Tức là 81%)
+            </div>
+        </div>
+
+        <div class="text-center mt-10 mb-6">
+            <button type="button" onclick="submitTest()" id="submitBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-10 rounded-lg text-xl shadow-lg transition-transform transform hover:scale-105">
+                KẾT THÚC VÀ CHẤM ĐIỂM
+            </button>
+        </div>
+
+        <!-- Vùng hiển thị điểm -->
+        <div id="resultBox" class="hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white p-8 rounded-xl shadow-2xl text-center max-w-sm w-full">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">ĐIỂM CỦA BẠN</h2>
+                <div id="totalScore" class="text-6xl font-black text-blue-600 mb-4">0.0</div>
+                <p class="text-gray-600 mb-6">Hãy cuộn xuống để xem lời giải chi tiết bên dưới mỗi câu hỏi.</p>
+                <button type="button" onclick="closeResult()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded w-full">Xem lời giải</button>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    const keysP1 = {
+        p1q1: 'D', p1q2: 'B', p1q3: 'A', p1q4: 'B', p1q5: 'A', p1q6: 'C',
+        p1q7: 'A', p1q8: 'A', p1q9: 'B', p1q10: 'D', p1q11: 'D', p1q12: 'D'
+    };
+
+    const keysP2 = {
+        p2q1: { a: 'D', b: 'S', c: 'S', d: 'S' },
+        p2q2: { a: 'D', b: 'S', c: 'D', d: 'S' }
+    };
+
+    const keysP3 = {
+        p3q1: '4', p3q2: '30', p3q3: '12', p3q4: '0.33'
+    };
+
+    function submitTest() {
+        if(!confirm("Bạn có chắc chắn muốn nộp bài?")) return;
+
+        let totalScore = 0;
+
+        // Chấm Phần 1 (12 câu * 0.25 = 3 điểm)
+        for (let q in keysP1) {
+            const selected = document.querySelector(`input[name="${q}"]:checked`);
+            const box = document.getElementById(`box-${q}`);
+            if (selected) {
+                if (selected.value === keysP1[q]) {
+                    totalScore += 0.25;
+                    selected.parentElement.classList.add('correct-bg');
+                } else {
+                    selected.parentElement.classList.add('wrong-bg');
+                }
+            }
+            // Highlight đáp án đúng
+            const correctOpt = document.querySelector(`input[name="${q}"][value="${keysP1[q]}"]`);
+            if(correctOpt && (!selected || selected.value !== keysP1[q])) {
+                correctOpt.parentElement.classList.add('correct-bg');
+                correctOpt.parentElement.style.border = "2px solid #22c55e";
+            }
+        }
+
+        // Chấm Phần 2 (2 câu * 1 = 2 điểm)
+        for (let q in keysP2) {
+            let correctCount = 0;
+            for (let stmt in keysP2[q]) {
+                const selected = document.querySelector(`input[name="${q}${stmt}"]:checked`);
+                const tr = document.getElementById(`tr-${q}${stmt}`);
+                if (selected && selected.value === keysP2[q][stmt]) {
+                    correctCount++;
+                    tr.classList.add('correct-bg');
+                } else if (selected) {
+                    tr.classList.add('wrong-bg');
+                }
+            }
+            // Tính điểm theo quy tắc
+            if (correctCount === 4) totalScore += 1.0;
+            else if (correctCount === 3) totalScore += 0.5;
+            else if (correctCount === 2) totalScore += 0.25;
+            else if (correctCount === 1) totalScore += 0.1;
+        }
+
+        // Chấm Phần 3 (4 câu * 0.5 = 2 điểm)
+        for (let q in keysP3) {
+            const input = document.getElementById(q);
+            const val = input.value.replace(',', '.').trim();
+            if (val === keysP3[q]) {
+                totalScore += 0.5;
+                input.style.backgroundColor = '#dcfce7';
+                input.style.fontWeight = 'bold';
+            } else {
+                input.style.backgroundColor = '#fee2e2';
+            }
+            // Cập nhật giá trị đúng vào placeholder để HS dễ nhìn nếu sai
+            if(val !== keysP3[q]) {
+                input.value = val + ` (Đúng: ${keysP3[q]})`;
+                input.style.color = '#b91c1c';
+            }
+        }
+
+        // Chấm Phần 4 (3 câu * 1 = 3 điểm) - Tự động cho điểm nếu có làm
+        for(let i=1; i<=3; i++) {
+            const textarea = document.getElementById(`p4q${i}`);
+            if(textarea.value.trim().length > 0) {
+                totalScore += 1.0;
+            }
+        }
+
+        // Hiển thị điểm
+        document.getElementById('totalScore').innerText = totalScore.toFixed(2);
+        document.getElementById('resultBox').classList.remove('hidden');
+
+        // Hiện lời giải
+        const solutions = document.querySelectorAll('.solution');
+        solutions.forEach(sol => {
+            sol.style.display = 'block';
+        });
+
+        // Khóa tất cả input
+        const allInputs = document.querySelectorAll('input, textarea');
+        allInputs.forEach(input => input.disabled = true);
+        document.getElementById('submitBtn').style.display = 'none';
+        
+        // Render lại MathJax cho các phần lời giải vừa hiện
+        if(window.MathJax) {
+            MathJax.typesetPromise();
+        }
+    }
+
+    function closeResult() {
+        document.getElementById('resultBox').classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
